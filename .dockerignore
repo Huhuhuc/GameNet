@@ -1,0 +1,8 @@
+build*
+*.gn
+*.db
+*.zip
+profiles.txt
+.env
+.git
+__pycache__

@@ -1,0 +1,60 @@
+Internal ctest changing into directory: /app/out
+Test project /app/out
+    Start 1: career
+1/5 Test #1: career ...........................   Passed    3.05 sec
+    Start 2: scene_rules
+2/5 Test #2: scene_rules ......................   Passed    0.00 sec
+    Start 3: scene_integration
+3/5 Test #3: scene_integration ................   Passed    1.50 sec
+    Start 4: integration
+4/5 Test #4: integration ......................   Passed    2.09 sec
+    Start 5: aoi_equivalence
+5/5 Test #5: aoi_equivalence ..................   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   6.71 sec
+OK: config valid, 3 skills, encoded 124 bytes
+monsters_per_room: 4
+clients: 40
+rooms: 4
+workers: 2
+seconds: 5.02
+aoi: grid
+tick_hz: 20
+inputs_sent: 2000
+deltas_recv: 2196
+ack_n: 2000
+ack_p50_ms: 35.279
+ack_p95_ms: 36.947
+ack_p99_ms: 37.639
+errors: 0
+srv_tick: 100
+srv_inputs: 2000
+srv_invalid: 0
+srv_rejected_dead: 0
+srv_rejected_stale: 0
+srv_rejected_full: 0
+srv_rejected_fields: 0
+srv_moves: 1568
+srv_skills: 81
+srv_damage: 11
+srv_deaths: 0
+srv_respawns: 0
+srv_joins: 40
+srv_reconnects: 0
+srv_disconnects: 40
+srv_frames_in: 2040
+srv_frames_out: 2196
+srv_bytes_in: 40550
+srv_bytes_out: 121764
+srv_enter: 46
+srv_leave: 34
+srv_delta_messages: 2196
+srv_online_peak: 40
+srv_tickus_avg: 95
+srv_tickus_p50: 84
+srv_tickus_p99: 254
+srv_tickus_max: 859
+PASS replay 100 ticks, 4 rooms
+PASS Linux + MySQL + Redis + replay

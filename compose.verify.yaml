@@ -1,0 +1,45 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: gamenet_test
+      MYSQL_USER: game_test
+      MYSQL_PASSWORD: local-test-only
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  verify:
+    build:
+      context: .
+      dockerfile: Dockerfile.verify
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      GAMENET_SERVICE_TEST: "1"
+      MYSQL_HOST: mysql
+      MYSQL_DATABASE: gamenet_test
+      MYSQL_USER: game_test
+      MYSQL_PASSWORD: local-test-only
+      REDIS_URL: redis://redis:6379/14
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        ctest --test-dir out --output-on-failure
+        python scripts/export_tables.py --check
+        python tests/bot.py out/scene_server --clients 40 --rooms 4 --workers 2 --monsters 4 --seconds 5 --record /tmp/test.gn
+        out/replay /tmp/test.gn quadtree
+        echo "PASS Linux + MySQL + Redis + replay"

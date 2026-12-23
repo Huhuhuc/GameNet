@@ -1,0 +1,4 @@
+id,name,damage,cost_mp,cooldown_ms,range
+1,slash,25,5,800,12
+2,bolt,40,12,1500,20
+3,focus,0,10,5000,0

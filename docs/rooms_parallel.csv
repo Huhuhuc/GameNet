@@ -1,0 +1,2 @@
+clients,rooms,workers,seconds,aoi,tick_hz,inputs_sent,deltas_recv,ack_n,ack_p50_ms,ack_p95_ms,ack_p99_ms,errors,srv_tick,srv_inputs,srv_invalid,srv_moves,srv_skills,srv_damage,srv_deaths,srv_respawns,srv_joins,srv_reconnects,srv_disconnects,srv_frames_in,srv_frames_out,srv_bytes_in,srv_bytes_out,srv_enter,srv_leave,srv_delta_messages,srv_online_peak,srv_tickus_avg,srv_tickus_p50,srv_tickus_p99,srv_tickus_max
+120,4,2,8.07,grid,20,9600,10456,9600,44.76,58.815,61.932,0,161,9600,0,7140,366,71,3,3,120,0,61,9720,10456,193690,604696,520,490,10456,120,565,262,4455,4778

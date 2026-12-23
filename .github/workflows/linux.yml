@@ -1,0 +1,41 @@
+name: Linux integration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: gamenet_test
+          MYSQL_USER: game_test
+          MYSQL_PASSWORD: ci-only-demo
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build -j 2
+      - run: ctest --test-dir build --output-on-failure
+      - run: python3 scripts/export_tables.py --check
+      - run: python3 -m venv build/venv && build/venv/bin/pip install -r requirements-services.txt
+      - run: build/venv/bin/python tests/career.py build/scene_server build/replay
+        env:
+          GAMENET_SERVICE_TEST: '1'
+          MYSQL_DATABASE: gamenet_test
+          MYSQL_USER: game_test
+          MYSQL_PASSWORD: ci-only-demo
+          REDIS_URL: redis://127.0.0.1:6379/14
+      - run: python3 tests/bot.py build/scene_server --rooms 4 --workers 2 --clients 40 --monsters 4 --seconds 3 --record build/smoke.gn
+      - run: build/replay build/smoke.gn quadtree

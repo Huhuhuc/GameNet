@@ -1,0 +1,10 @@
+/build*/
+__pycache__/
+*.exe
+*.o
+
+*.gn
+*.db
+/profiles.txt
+.env
+/GameNet-Portfolio.zip
